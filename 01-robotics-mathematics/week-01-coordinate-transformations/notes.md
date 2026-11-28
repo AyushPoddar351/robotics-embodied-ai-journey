@@ -1,44 +1,62 @@
-# Coordinate Transformations Notes
+# 2D Coordinate Transformations Notes
 
-## 1. Why Reference Frames Matter
+## 1. Robot Frame vs. World Frame
 
-A robot reasons across multiple coordinate frames simultaneously:
-- **World / Map frame**: fixed global reference.
-- **Base frame (`base_link`)**: attached to the robot chassis.
-- **Sensor frames (`camera_link`, `lidar_link`)**: mounted relative to the base.
+In 2D mobile robotics, we commonly distinguish between two frames:
+- **World frame**: a fixed global coordinate system.
+- **Robot frame**: attached to the robot, moving and rotating with it.
 
-To fuse sensor measurements or plan motion, points expressed in one frame must be transformed into another.
+An object detected by the robot's sensors is measured in the **robot frame** (`object_robot`), and must be converted into the **world frame** (`object_world`) for mapping or navigation.
 
-## 2. Rotation Matrices: `SO(2)` and `SO(3)`
+## 2. 2D Rotation Matrix (`SO(2)`)
 
-A rotation matrix $R$ is orthogonal with determinant $+1$:
-
-$$
-R^T R = I, \qquad \det(R) = 1
-$$
-
-In 2D, rotating by angle $\theta$:
+Given a robot heading angle $\theta$ (converted from degrees to radians via $\theta_{\text{rad}} = \text{radians}(\theta_{\text{deg}})$), the 2D rotation matrix is:
 
 $$
 R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}
 $$
 
-Key property: $R^{-1} = R^T$.
+Key properties:
+- **Orthogonal**: $R^T R = I$, $\det(R) = 1$.
+- Rotating a local vector $p_{\text{robot}}$ aligns it with the world axes via matrix-vector multiplication $R \, p_{\text{robot}}$.
 
-## 3. Homogeneous Transformations: `SE(2)` and `SE(3)`
+## 3. Rotation + Translation (`coordinate_transform.py`)
 
-Combining rotation $R$ and translation $t$ into a single matrix multiplication uses homogeneous coordinates ($[x, y, 1]^T$ in 2D, $[x, y, z, 1]^T$ in 3D):
+To express a point from the robot frame in the world frame, rotate it into the world orientation and add the robot's world position $t = [x, y]^T$:
 
 $$
-T = \begin{bmatrix} R & t \\ 0^T & 1 \end{bmatrix}
+p_{\text{world}} = R(\theta) \, p_{\text{robot}} + t
 $$
 
-## 4. Frame Composition & Inversion
+In NumPy (`@` is matrix multiplication):
 
-- **Composition**: if ${}^A T_B$ maps points from frame $B$ to frame $A$, and ${}^B T_C$ maps from $C$ to $B$, then:
+```python
+object_world = R @ object_robot + robot_position
+```
 
-  $${}^A T_C = {}^A T_B \, {}^B T_C$$
+## 4. Homogeneous Transformation Matrix (`SE(2)`, `homogeneous_transform.py`)
 
-- **Analytical Inverse**: rather than running general matrix inversion, rigid-body transforms invert cleanly as:
+Instead of applying rotation and translation as two separate operations, we can combine $R(\theta)$ and $t = [x, y]^T$ into a single 3×3 homogeneous transformation matrix:
 
-  $$T^{-1} = \begin{bmatrix} R^T & -R^T t \\ 0^T & 1 \end{bmatrix}$$
+$$
+T = \begin{bmatrix} \cos\theta & -\sin\theta & x \\ \sin\theta & \cos\theta & y \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+Using homogeneous coordinates $p_{\text{robot}} = [p_x, p_y, 1]^T$:
+
+$$
+p_{\text{world}} = T \, p_{\text{robot}} = \begin{bmatrix} R & t \\ 0^T & 1 \end{bmatrix} \begin{bmatrix} p_x \\ p_y \\ 1 \end{bmatrix} = \begin{bmatrix} R \, [p_x, p_y]^T + t \\ 1 \end{bmatrix}
+$$
+
+Slicing `object_world[:2]` recovers the 2D Cartesian coordinates.
+
+## 5. Worked Example & Orientation Sweep (`bonus_orientation.py`)
+
+For robot position $(x, y) = (2.0, 3.0)$ and object at $[1.0, 0.0]^T$ in the robot frame:
+
+| Robot orientation | $R(\theta)\,[1, 0]^T$ | World position |
+|---|---|---|
+| $0^\circ$ | $(1, 0)$ | $(3, 3)$ |
+| $90^\circ$ | $(0, 1)$ | $(2, 4)$ |
+| $180^\circ$ | $(-1, 0)$ | $(1, 3)$ |
+| $270^\circ$ | $(0, -1)$ | $(2, 2)$ |

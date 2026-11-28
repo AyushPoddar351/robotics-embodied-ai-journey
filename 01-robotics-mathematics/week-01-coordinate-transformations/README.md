@@ -1,22 +1,29 @@
-# Week 01 — Coordinate Transformations
+# Week 01 — 2D Coordinate Transformations
 
-Foundational 2D (`SE(2)`) and 3D (`SE(3)`) rigid-body coordinate transformations for robotics.
+Transforming a 2D point from a robot's local reference frame into the world frame using NumPy—both via separate rotation + translation and via a 3×3 homogeneous transformation matrix (`SE(2)`).
 
 ## Topics Covered
 
-- Reference frames and rigid-body poses
-- 2D and 3D rotation matrices (`SO(2)`, `SO(3)`)
-- Homogeneous transformation matrices (`SE(2)`, `SE(3)`)
-- Chaining transforms across frame trees (`T_world_sensor = T_world_base @ T_base_sensor`)
-- Analytical inversion of rigid-body transforms
+- World frame vs. robot local frame
+- Converting orientation from degrees to radians (`np.radians`)
+- 2D rotation matrix `R(θ)` in `SO(2)`
+- Rigid-body 2D transformation: `object_world = R @ object_robot + robot_position`
+- 2D homogeneous transformation matrix `T` in `SE(2)`: `object_world = T @ object_robot`
+- Sweeping robot heading across `0°`, `90°`, `180°`, and `270°`
 
 ## Files
 
-- `coordinate_transform.py` — Pure-Python reference implementation and worked 2D/3D examples.
-- `notes.md` — Mathematical notes and intuition for coordinate frames and transformations.
+- `coordinate_transform.py` — Transforms an object's position from robot coordinates (`[1.0, 0.0]`) to world coordinates using `R @ object_robot + robot_position`.
+- `homogeneous_transform.py` — Performs the same transformation using a 3×3 `SE(2)` homogeneous transformation matrix `T` and homogeneous coordinates (`[1.0, 0.0, 1.0]`).
+- `bonus_orientation.py` — Bonus assignment script computing the object's world position automatically for orientations `0°`, `90°`, `180°`, and `270°`.
+- `notes.md` — Mathematical notes and worked examples matching the scripts.
 
-## Running the Example
+## Running the Examples
+
+Requires Python and `numpy`:
 
 ```bash
-python coordinate_transform.py
+python3 coordinate_transform.py
+python3 homogeneous_transform.py
+python3 bonus_orientation.py
 ```
