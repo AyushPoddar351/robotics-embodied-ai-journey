@@ -65,3 +65,41 @@ R = R_z(90^\circ) \, R_y(45^\circ) \, R_x(30^\circ)
 $$
 
 Because $SO(3)$ is closed under matrix multiplication, the combined matrix $R$ also satisfies $\det(R) = 1$ and $R^T R = I_3$.
+
+## 5. 3D Homogeneous Transformations (`SE(3)`, `homogeneous_transform_3d.py`)
+
+Combining a 3D rotation $R \in SO(3)$ and translation $t = [t_x, t_y, t_z]^T \in \mathbb{R}^3$ gives a $4 \times 4$ matrix in $SE(3)$:
+
+$$
+T = \begin{bmatrix} R & t \\ 0^T & 1 \end{bmatrix}
+$$
+
+Representing a 3D point in homogeneous coordinates $p_{\text{camera}} = [x, y, z, 1]^T$, the robot-frame coordinates are obtained with a single matrix multiplication:
+
+$$
+p_{\text{robot}} = T \, p_{\text{camera}}
+$$
+
+### Worked Example (`homogeneous_transform_3d.py`)
+- Camera translation relative to robot: $t = [2.0, 3.0, 1.0]^T$
+- Camera rotation relative to robot: $R = R_z(90^\circ)$
+- Point in camera frame: $[1.0, 0.0, 0.0]^T$
+
+$$
+T = \begin{bmatrix} 0 & -1 & 0 & 2.0 \\ 1 & 0 & 0 & 3.0 \\ 0 & 0 & 1 & 1.0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \qquad
+T \begin{bmatrix} 1.0 \\ 0.0 \\ 0.0 \\ 1.0 \end{bmatrix} = \begin{bmatrix} 2.0 \\ 4.0 \\ 1.0 \\ 1.0 \end{bmatrix}
+$$
+
+Resulting point in robot frame: `[2.0, 4.0, 1.0]`.
+
+## 6. Composing Homogeneous Transformations (`assignment_2_3_homogeneous_transform.py`)
+
+Sequential `SE(3)` transforms compose via matrix multiplication. For $T_{\text{combined}} = T_1 T_2$, $T_2$ is applied to the point first, followed by $T_1$:
+
+$$
+T_{\text{combined}} \, p = (T_1 T_2) \, p = T_1 (T_2 \, p)
+$$
+
+Every valid 4×4 homogeneous matrix preserves the bottom row $[0, 0, 0, 1]$, including any composition $T_1 T_2$. With $T_1 = (R_z(90^\circ), [2, 3, 1])$, $T_2 = (R_x(90^\circ), [0, 1, 0])$, and $p = [1, 0, 0]^T$:
+- $T_1 \, p_h \to [2, 4, 1]$
+- $(T_1 T_2) \, p_h \to [1, 4, 1]$
