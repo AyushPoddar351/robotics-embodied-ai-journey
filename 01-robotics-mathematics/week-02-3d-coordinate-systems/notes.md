@@ -126,3 +126,22 @@ Note that the inverse translation is $-R^T t$ (not $-t$), because the translatio
 - Forward: $T \, [2, 1, 4, 1]^T \to [5, 3, 1, 1]^T$
 - Inverse recovery: $T^{-1} \, [5, 3, 1, 1]^T \to [2, 1, 4, 1]^T$ (`np.allclose` verified)
 - Identity checks: $T \, T^{-1} = I_4$ and $T^{-1} \, T = I_4$ (`True`)
+
+## 8. Euler Angles: Roll, Pitch, Yaw (`euler_angles.py`)
+
+3D orientation is often parameterized with three Euler angles:
+- **Roll** ($\phi$): rotation around X
+- **Pitch** ($\theta$): rotation around Y
+- **Yaw** ($\psi$): rotation around Z
+
+Using the **Z-Y-X convention** (roll around X acts first, then pitch around Y, then yaw around Z):
+
+$$
+R = R_z(\psi) \, R_y(\theta) \, R_x(\phi)
+$$
+
+Because each factor is in $SO(3)$, the resulting matrix satisfies $\det(R) = 1$ and $R^T R = I_3$ (demonstrated with $\text{roll}=30^\circ, \text{pitch}=45^\circ, \text{yaw}=60^\circ$).
+
+### Non-Commutativity & Gimbal Lock (`assignment_2_5_euler_angles.py`)
+- **Order matters**: $R_z(90^\circ) R_x(90^\circ) [1, 0, 0]^T = [0, 1, 0]^T$, whereas $R_x(90^\circ) R_z(90^\circ) [1, 0, 0]^T = [0, 0, 1]^T$.
+- **Gimbal lock singularity at $\text{pitch} = \pm 90^\circ$**: $\cos(\text{pitch}) \to 0$ and the X (roll) axis aligns with the Z (yaw) axis. One degree of freedom collapses—infinitely many $(\text{roll}, \text{yaw})$ pairs sharing the same $(\text{roll} - \text{yaw})$ yield the identical rotation matrix, and near $90^\circ$ ($89^\circ, 91^\circ$) small orientation perturbations cause large instabilities in extracted roll/yaw angles.
