@@ -145,3 +145,26 @@ Because each factor is in $SO(3)$, the resulting matrix satisfies $\det(R) = 1$ 
 ### Non-Commutativity & Gimbal Lock (`assignment_2_5_euler_angles.py`)
 - **Order matters**: $R_z(90^\circ) R_x(90^\circ) [1, 0, 0]^T = [0, 1, 0]^T$, whereas $R_x(90^\circ) R_z(90^\circ) [1, 0, 0]^T = [0, 0, 1]^T$.
 - **Gimbal lock singularity at $\text{pitch} = \pm 90^\circ$**: $\cos(\text{pitch}) \to 0$ and the X (roll) axis aligns with the Z (yaw) axis. One degree of freedom collapses—infinitely many $(\text{roll}, \text{yaw})$ pairs sharing the same $(\text{roll} - \text{yaw})$ yield the identical rotation matrix, and near $90^\circ$ ($89^\circ, 91^\circ$) small orientation perturbations cause large instabilities in extracted roll/yaw angles.
+
+## 9. Transformation Chains (`transformation_chain.py`)
+
+Multi-frame robotic pipelines chain rigid-body transforms from sensor → robot base → world:
+
+$$
+{}^W T_C = {}^W T_B \, {}^B T_C
+$$
+
+Applying the transforms sequentially gives the exact same result as multiplying the combined matrix once:
+
+$$
+p_W = {}^W T_B ({}^B T_C \, p_C) = ({}^W T_B \, {}^B T_C) \, p_C = {}^W T_C \, p_C
+$$
+
+With ${}^W T_B = (R_z(90^\circ), [5.0, 2.0, 0.0])$, ${}^B T_C = (I_3, [0.2, 0.0, 0.5])$, and $p_C = [1.0, 0.0, 0.5]^T$:
+- Robot base frame: $p_B = [1.2, 0.0, 1.0]^T$
+- World frame (both sequential and combined): $p_W = [5.0, 3.2, 1.0]^T$
+
+### Assignment 2.6 (`assignment_2_6_transformation_chain.py`)
+- Robot in world: `t = [4, 3, 0]`, `yaw = 45°`; Camera in robot: `t = [0.3, 0, 0.6]`, `pitch = 15°`.
+- Both sequential (${}^W T_B ({}^B T_C \, p_C)$) and combined (${}^W T_C \, p_C$) agree via `np.allclose()`.
+- Applying $T_{WC}^{-1}$ recovers the exact camera-frame point $p_C = [2, 0.5, 1, 1]^T$.
