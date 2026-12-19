@@ -103,3 +103,26 @@ $$
 Every valid 4×4 homogeneous matrix preserves the bottom row $[0, 0, 0, 1]$, including any composition $T_1 T_2$. With $T_1 = (R_z(90^\circ), [2, 3, 1])$, $T_2 = (R_x(90^\circ), [0, 1, 0])$, and $p = [1, 0, 0]^T$:
 - $T_1 \, p_h \to [2, 4, 1]$
 - $(T_1 T_2) \, p_h \to [1, 4, 1]$
+
+## 7. Inverse Homogeneous Transformation (`inverse_transform_3d.py`)
+
+Because a rigid-body transform $T \in SE(3)$ consists of an orthogonal rotation $R \in SO(3)$ ($R^{-1} = R^T$) and translation $t$, its exact inverse can be computed analytically without general matrix inversion:
+
+$$
+T = \begin{bmatrix} R & t \\ 0^T & 1 \end{bmatrix} \quad \Longrightarrow \quad
+T^{-1} = \begin{bmatrix} R^T & -R^T t \\ 0^T & 1 \end{bmatrix}
+$$
+
+Note that the inverse translation is $-R^T t$ (not $-t$), because the translation must also be expressed in the rotated frame.
+
+### Round-Trip Verification (`inverse_transform_3d.py`)
+- Camera pose: $R = R_z(90^\circ)$, $t = [2.0, 3.0, 1.0]^T$
+- Camera-to-robot: $T \, [1.0, 0.0, 0.0, 1.0]^T \to [2.0, 4.0, 1.0, 1.0]^T$
+- Robot-to-camera: $T^{-1} \, [2.0, 4.0, 1.0, 1.0]^T \to [1.0, 0.0, 0.0, 1.0]^T$
+- Identity checks: $T \, T^{-1} = I_4$ and $T^{-1} \, T = I_4$ (`np.allclose(..., np.eye(4))` is `True`)
+
+### Assignment 2.4 (`assignment_2_4_inverse_transform.py`)
+- Transformation: $R = R_y(90^\circ)$, $t = [1, 2, 3]^T$
+- Forward: $T \, [2, 1, 4, 1]^T \to [5, 3, 1, 1]^T$
+- Inverse recovery: $T^{-1} \, [5, 3, 1, 1]^T \to [2, 1, 4, 1]^T$ (`np.allclose` verified)
+- Identity checks: $T \, T^{-1} = I_4$ and $T^{-1} \, T = I_4$ (`True`)
