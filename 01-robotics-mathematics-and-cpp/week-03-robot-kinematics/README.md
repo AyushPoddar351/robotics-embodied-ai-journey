@@ -1,0 +1,29 @@
+# Week 03 — Robot Kinematics
+
+Robot anatomy (links, revolute and prismatic joints), degrees of freedom (DOF), joint configurations, and 2-link planar forward kinematics using Python and NumPy.
+
+## Topics Covered
+
+- Links, joints, and kinematic chains
+- Joint classification: Revolute (`R`, rotational 1 DOF) vs. Prismatic (`P`, translational 1 DOF)
+- Degrees of freedom (DOF) analysis across `2R`, `3R`, `3P` (Cartesian), and `6R` robots
+- Representing robot joint configurations in Python (`RobotArm`)
+- 2-link planar forward kinematics: $x = L_1 \cos\theta_1 + L_2 \cos(\theta_1 + \theta_2)$, $y = L_1 \sin\theta_1 + L_2 \sin(\theta_1 + \theta_2)$
+
+## Folder Structure
+
+- `README.md` — Week 03 overview and usage instructions.
+- `notes.md` — Mathematical and conceptual notes for robot anatomy, DOF, and planar forward kinematics.
+- `examples/`
+  - `robot_dof.py` — `RobotArm` class modeling joint types, DOF count, and joint configuration arrays (`["Revolute", "Revolute", "Revolute"]` at `[30, 45, -20]`).
+- `assignments/`
+  - `assignment_3_1_robot_anatomy.py` — Assignment 3.1 covering joint classification (Task A), DOF analysis (Task B), and 2-link forward kinematics comparisons across `(30°, 45°)`, `(45°, 45°)`, and `(30°, 90°)` (Task C).
+
+## Running the Examples
+
+Requires Python and `numpy`:
+
+```bash
+python3 examples/robot_dof.py
+python3 assignments/assignment_3_1_robot_anatomy.py
+```
