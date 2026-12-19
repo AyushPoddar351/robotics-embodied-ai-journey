@@ -33,13 +33,13 @@ $$
 
 Note that link 2's global angle is $\theta_1 + \theta_2$ because joint 2 rotates relative to link 1.
 
-### Configuration Comparison ($L_1 = 1.0$, $L_2 = 1.0$)
+### Configuration Comparison ($L_1 = 2.0$, $L_2 = 1.5$)
 
 | Configuration | $(\theta_1, \theta_2)$ | End-Effector $(x, y)$ | Reach $r = \sqrt{x^2 + y^2}$ |
 |---|---|---|---|
-| Baseline | $(30^\circ, 45^\circ)$ | $(1.1248, 1.4659)$ | $1.8478$ |
-| Base rotated | $(45^\circ, 45^\circ)$ | $(0.7071, 1.7071)$ | $1.8478$ |
-| Elbow bent | $(30^\circ, 90^\circ)$ | $(0.3660, 1.3660)$ | $1.4142$ |
+| Baseline | $(30^\circ, 45^\circ)$ | $(2.1203, 2.4489)$ | $3.2392$ |
+| Base rotated | $(45^\circ, 45^\circ)$ | $(1.4142, 2.9142)$ | $3.2392$ |
+| Elbow bent | $(30^\circ, 90^\circ)$ | $(0.9821, 2.2990)$ | $2.5000$ |
 
 - **Changing $\theta_1$ alone** rotates the entire arm rigidly around the base, preserving radial reach $r$.
 - **Increasing $\theta_2$** from $45^\circ$ to $90^\circ$ folds the elbow inward, reducing radial reach $r$.

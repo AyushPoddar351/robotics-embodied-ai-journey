@@ -36,8 +36,8 @@ def task_b_dof_analysis() -> None:
 def forward_kinematics_2link(
     theta1_deg: float,
     theta2_deg: float,
-    l1: float = 1.0,
-    l2: float = 1.0,
+    l1: float = 2.0,
+    l2: float = 1.5,
 ) -> np.ndarray:
     """Compute (x, y) end-effector position for a 2-link planar RR arm.
 
@@ -52,7 +52,7 @@ def forward_kinematics_2link(
     return np.array([x, y])
 
 
-def task_c_forward_kinematics(l1: float = 1.0, l2: float = 1.0) -> None:
+def task_c_forward_kinematics(l1: float = 2.0, l2: float = 1.5) -> None:
     """Task C: Evaluate and compare three 2-link planar arm configurations."""
     # Given base angles (30°, 45°), then vary theta1 -> 45° and theta2 -> 90°
     configs = [
@@ -88,7 +88,7 @@ def task_c_forward_kinematics(l1: float = 1.0, l2: float = 1.0) -> None:
 def main() -> None:
     task_a_joint_classification()
     task_b_dof_analysis()
-    task_c_forward_kinematics(l1=1.0, l2=1.0)
+    task_c_forward_kinematics(l1=2.0, l2=1.5)
 
 
 if __name__ == "__main__":
