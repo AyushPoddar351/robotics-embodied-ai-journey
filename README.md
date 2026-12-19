@@ -27,13 +27,17 @@ A structured pre-Master's learning journey focused on Robotics, Autonomous Syste
 
 ## Learning Progress
 
-| Phase | Focus | Status |
-|---|---|---|
-| 1 | Robotics Mathematics & C++ | In progress |
-| 2 | ROS 2 & Simulation | Upcoming |
-| 3 | Computer Vision, SLAM & Navigation | Upcoming |
-| 4 | Embodied AI | Upcoming |
-| 5 | Flagship Project | Upcoming |
+- **Timeline:** 28-week accelerated curriculum (~6.5 months · 10–11 hrs/week · ~288 hours total)
+- **Current status:** Weeks 1–2 completed and GitHub-reviewed (**2 / 28 weeks**, 26 weeks remaining)
+- **Curriculum & tracking:** [ROADMAP.md](./ROADMAP.md) · [PROGRESS.md](./PROGRESS.md)
+
+| Phase | Weeks | Focus | Folder | Status |
+|---|---|---|---|---|
+| 1 | 1–6 | Robotics Mathematics & C++ | [01-robotics-mathematics-and-cpp](./01-robotics-mathematics-and-cpp/) | In progress (Weeks 1–2 complete) |
+| 2 | 7–12 | ROS 2 & Simulation | [02-ros2-and-simulation](./02-ros2-and-simulation/) | Upcoming |
+| 3 | 13–18 | Computer Vision, SLAM & Navigation | [03-computer-vision-slam-navigation](./03-computer-vision-slam-navigation/) | Upcoming |
+| 4 | 19–24 | Embodied AI | [04-embodied-ai](./04-embodied-ai/) | Upcoming |
+| 5 | 25–28 | Autonomous Vision-Language Rover | [05-flagship-project](./05-flagship-project/) | Upcoming |
 
 ## Flagship Project
 
