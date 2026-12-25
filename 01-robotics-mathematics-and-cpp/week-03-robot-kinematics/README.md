@@ -16,8 +16,10 @@ Robot anatomy (links, revolute and prismatic joints), degrees of freedom (DOF), 
 - `notes.md` — Mathematical and conceptual notes for robot anatomy, DOF, and planar forward kinematics.
 - `examples/`
   - `robot_dof.py` — `RobotArm` class modeling joint types, DOF count, and joint configuration arrays (`["Revolute", "Revolute", "Revolute"]` at `[30, 45, -20]`).
+  - `planar_forward_kinematics.py` — Matrix-based 2-link planar forward kinematics (`T02 = T01 @ T12`) computing end-effector position `(2.1203, 2.4489)` and orientation `75.00°` for `L1=2.0, L2=1.5, θ1=30°, θ2=45°`.
 - `assignments/`
   - `assignment_3_1_robot_anatomy.py` — Assignment 3.1 covering joint classification (Task A), DOF analysis (Task B), and 2-link forward kinematics comparisons across `(30°, 45°)`, `(45°, 45°)`, and `(30°, 90°)` (Task C).
+  - `assignment_3_2_transformation_fk.py` — Assignment 3.2 covering `SE(2)` matrices `T01`, `T12`, `T02`, extracting `(X, Y, orientation)` from `T02`, validating against direct trigonometry with `np.allclose()`, and testing configurations `A`–`E`.
 
 ## Running the Examples
 
@@ -25,5 +27,7 @@ Requires Python and `numpy`:
 
 ```bash
 python3 examples/robot_dof.py
+python3 examples/planar_forward_kinematics.py
 python3 assignments/assignment_3_1_robot_anatomy.py
+python3 assignments/assignment_3_2_transformation_fk.py
 ```

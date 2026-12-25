@@ -43,3 +43,28 @@ Note that link 2's global angle is $\theta_1 + \theta_2$ because joint 2 rotates
 
 - **Changing $\theta_1$ alone** rotates the entire arm rigidly around the base, preserving radial reach $r$.
 - **Increasing $\theta_2$** from $45^\circ$ to $90^\circ$ folds the elbow inward, reducing radial reach $r$.
+
+## 4. Homogeneous Matrix Forward Kinematics (`examples/planar_forward_kinematics.py`)
+
+We can also compute the 2-link end-effector pose using `SE(2)` homogeneous transforms $T_{02} = T_{01} \, T_{12}$, where each link frame rotates by its joint angle $\theta_i$ and translates by $(L_i \cos\theta_i, L_i \sin\theta_i)$ relative to the previous frame:
+
+$$
+T_{01} = \begin{bmatrix} \cos\theta_1 & -\sin\theta_1 & L_1\cos\theta_1 \\ \sin\theta_1 & \cos\theta_1 & L_1\sin\theta_1 \\ 0 & 0 & 1 \end{bmatrix}, \qquad
+T_{12} = \begin{bmatrix} \cos\theta_2 & -\sin\theta_2 & L_2\cos\theta_2 \\ \sin\theta_2 & \cos\theta_2 & L_2\sin\theta_2 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+The resulting matrix $T_{02}$ directly gives:
+- End-effector position in `T02[:2, 2]` → `(2.1203, 2.4489)` for $L_1=2.0, L_2=1.5, \theta_1=30^\circ, \theta_2=45^\circ$
+- End-effector orientation $\theta_1 + \theta_2 = \operatorname{atan2}(T_{02}[1,0], T_{02}[0,0])$ → `75.00°`
+
+### Assignment 3.2 Validation & Experiments (`assignment_3_2_transformation_fk.py`)
+
+Both the `SE(2)` matrix multiplication ($T_{02} = T_{01} T_{12}$) and direct trigonometric equations agree across all configurations (`np.allclose()` is `True`):
+
+| Config | $\theta_1$ | $\theta_2$ | $X$ | $Y$ | Orientation |
+|---|---|---|---|---|---|
+| A | $0^\circ$ | $0^\circ$ | `3.5000` | `0.0000` | `0.00°` |
+| B | $45^\circ$ | $45^\circ$ | `1.4142` | `2.9142` | `90.00°` |
+| C | $90^\circ$ | $0^\circ$ | `0.0000` | `3.5000` | `90.00°` |
+| D | $30^\circ$ | $90^\circ$ | `0.9821` | `2.2990` | `120.00°` |
+| E | $-30^\circ$ | $60^\circ$ | `3.0311` | `-0.2500` | `30.00°` |
