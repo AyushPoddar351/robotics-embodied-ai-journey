@@ -4,7 +4,7 @@ This is the accelerated 28-week version of the original 36-week curriculum. It p
 
 - **Target duration:** 28 weeks (~6.5 months)
 - **Workload:** 10–11 hours/week (~288 hours total)
-- **Current status:** Weeks 1–2 completed and GitHub-reviewed (`26` weeks remaining)
+- **Current status:** Weeks 1–3 completed and GitHub-reviewed (`25` weeks remaining)
 
 ---
 
@@ -12,7 +12,7 @@ This is the accelerated 28-week version of the original 36-week curriculum. It p
 
 | Phase | Weeks | Focus | Status |
 |---|---|---|---|
-| 1 | 1–6 | Robotics Mathematics & C++ | In progress (Weeks 1–2 complete) |
+| 1 | 1–6 | Robotics Mathematics & C++ | In progress (Weeks 1–3 complete) |
 | 2 | 7–12 | ROS 2 & Simulation | Upcoming |
 | 3 | 13–18 | Computer Vision, SLAM & Navigation | Upcoming |
 | 4 | 19–24 | Embodied AI | Upcoming |
@@ -22,13 +22,13 @@ This is the accelerated 28-week version of the original 36-week curriculum. It p
 
 ## Phase 1 — Robotics Mathematics & C++ (Weeks 1–6)
 
-*Weeks 1–2 already completed.*
+*Weeks 1–3 already completed.*
 
 | Week | Topics & Learning Objectives | Deliverable | Status |
 |---|---|---|---|
 | 1 | Vectors, coordinate systems, 2D rotations, homogeneous transformations | Coordinate transformation scripts | Done |
 | 2 | 3D frames, rotation matrices, Euler angles, transformation chains and inverses | 3D transformation chain assignment | Done |
-| 3 | Robotics kinematics, links and joints, forward kinematics, differential-drive geometry | Forward kinematics implementation | Upcoming |
+| 3 | Robotics kinematics, links and joints, forward kinematics, differential-drive geometry | Forward kinematics implementation | Done |
 | 4 | Calculus for robotics, derivatives, velocity, acceleration, numerical methods | Motion and velocity calculations | Upcoming |
 | 5 | Probability, uncertainty, sensor noise, distributions and basic estimation | Noisy sensor data analysis | Upcoming |
 | 6 | C++ fundamentals, functions, classes, STL, CMake, differential-drive model, PID control | C++ differential-drive class and PID controller | Upcoming |
