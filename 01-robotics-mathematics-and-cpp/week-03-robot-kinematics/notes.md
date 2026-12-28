@@ -122,3 +122,27 @@ Its determinant is $\det(J) = L_1 L_2 \sin(\theta_2)$, so singularities occur wh
 | $45^\circ$ | `2.1213` | No | Full 2D end-effector velocity control |
 | $90^\circ$ | `3.0000` | No | Peak manipulability ($\det(J) = L_1 L_2$) |
 | $180^\circ$ | `0.0000` | Yes | Arm fully folded back; links collinear |
+
+## 7. Differential-Drive Kinematics (`examples/differential_drive.py`)
+
+For a differential-drive robot with track width $L$ and left/right wheel linear velocities $v_L, v_R$:
+
+- **Forward kinematics (wheel → body):**
+
+  $$v = \frac{v_R + v_L}{2}, \qquad \omega = \frac{v_R - v_L}{L}$$
+
+- **Inverse kinematics (body → wheel):**
+
+  $$v_L = v - \frac{L \, \omega}{2}, \qquad v_R = v + \frac{L \, \omega}{2}$$
+
+- **World-frame velocity (at heading $\theta$):**
+
+  $$\dot{x} = v \cos\theta, \qquad \dot{y} = v \sin\theta, \qquad \dot{\theta} = \omega$$
+
+With $L = 0.4\text{ m}$, $v = 1.0\text{ m/s}$, and $\omega = 0.5\text{ rad/s}$, the wheel speeds are $v_L = 0.9\text{ m/s}$ and $v_R = 1.1\text{ m/s}$.
+
+- **From wheel angular rates ($\omega_L, \omega_R$ in rad/s) with wheel radius $r$:**
+
+  $$v_L = r\,\omega_L, \qquad v_R = r\,\omega_R$$
+
+  For $r = 0.05\text{ m}, L = 0.4\text{ m}, \omega_L = 10\text{ rad/s}, \omega_R = 20\text{ rad/s}$ (`assignment_3_5_differential_drive.py`), $(v_L, v_R) = (0.5, 1.0)\text{ m/s}$, giving $v = 0.75\text{ m/s}$ and $\omega = 1.25\text{ rad/s}$.
