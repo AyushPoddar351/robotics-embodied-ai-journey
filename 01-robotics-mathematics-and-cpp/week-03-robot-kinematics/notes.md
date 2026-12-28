@@ -146,3 +146,28 @@ With $L = 0.4\text{ m}$, $v = 1.0\text{ m/s}$, and $\omega = 0.5\text{ rad/s}$, 
   $$v_L = r\,\omega_L, \qquad v_R = r\,\omega_R$$
 
   For $r = 0.05\text{ m}, L = 0.4\text{ m}, \omega_L = 10\text{ rad/s}, \omega_R = 20\text{ rad/s}$ (`assignment_3_5_differential_drive.py`), $(v_L, v_R) = (0.5, 1.0)\text{ m/s}$, giving $v = 0.75\text{ m/s}$ and $\omega = 1.25\text{ rad/s}$.
+
+## 8. Pose Integration & Trajectory Simulation (`examples/differential_drive_simulation.py`)
+
+Given body velocity $(v, \omega)$ and current pose $(x_k, y_k, \theta_k)$, **Forward Euler integration** over timestep $\Delta t$ updates the robot pose as:
+
+$$
+x_{k+1} = x_k + v \cos(\theta_k) \, \Delta t, \qquad
+y_{k+1} = y_k + v \sin(\theta_k) \, \Delta t, \qquad
+\theta_{k+1} = \theta_k + \omega \, \Delta t
+$$
+
+Simulating $v_L = 0.9\text{ m/s}, v_R = 1.1\text{ m/s}, L = 0.4\text{ m}$ (`v = 1.0 m/s, \omega = 0.5 rad/s`) for $5\text{ s}$ at $\Delta t = 0.01\text{ s}$ traces a circular arc ending around $\theta \approx 2.5\text{ rad}$ ($143.24^\circ$).
+
+### Odometry Updates & Drift (`assignment_3_6_motion_integration_odometry.py`)
+
+Using left/right wheel displacement increments $(\Delta s_L, \Delta s_R)$ over track width $b$:
+
+$$
+\Delta s = \frac{\Delta s_R + \Delta s_L}{2}, \qquad
+\Delta\theta = \frac{\Delta s_R - \Delta s_L}{b}
+$$
+
+- **Step size matters:** Decreasing $\Delta t$ from `0.1 s` to `0.01 s` reduces Forward Euler integration lag on curved paths.
+- **Equal axis scaling:** Keeping `1:1` aspect ratio on `X–Y` plots prevents circular paths from appearing stretched and preserves true turn geometry.
+- **Dead-reckoning drift:** Even small wheel-radius biases or slip accumulate over a closed path (such as a `2 m` square), preventing real odometry from returning exactly to $(0, 0, 0)$.
