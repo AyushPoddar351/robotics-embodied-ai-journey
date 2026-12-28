@@ -68,3 +68,31 @@ Both the `SE(2)` matrix multiplication ($T_{02} = T_{01} T_{12}$) and direct tri
 | C | $90^\circ$ | $0^\circ$ | `0.0000` | `3.5000` | `90.00°` |
 | D | $30^\circ$ | $90^\circ$ | `0.9821` | `2.2990` | `120.00°` |
 | E | $-30^\circ$ | $60^\circ$ | `3.0311` | `-0.2500` | `30.00°` |
+
+## 5. 2-Link Planar Inverse Kinematics (`examples/planar_inverse_kinematics.py`)
+
+Given target $(x, y)$ and link lengths $L_1, L_2$, first check reachability ($r = \sqrt{x^2 + y^2}$):
+
+$$
+|L_1 - L_2| \le r \le L_1 + L_2
+$$
+
+Using the law of cosines:
+
+$$
+D = \frac{x^2 + y^2 - L_1^2 - L_2^2}{2 L_1 L_2}, \qquad
+\theta_2 = \arccos(\operatorname{clip}(D, -1, 1))
+$$
+
+The elbow-down branch takes $\theta_2 \ge 0$ and computes:
+
+$$
+\theta_1 = \operatorname{atan2}(y, x) - \operatorname{atan2}(L_2 \sin\theta_2, \; L_1 + L_2 \cos\theta_2)
+$$
+
+For $(x, y) = (2.1203, 2.4489)$ with $L_1 = 2.0, L_2 = 1.5$, this recovers $(\theta_1, \theta_2) \approx (30.00^\circ, 45.00^\circ)$.
+
+### Elbow-Up vs. Elbow-Down & Reachability (`assignment_3_3_inverse_kinematics.py`)
+
+- **Two IK branches:** $\theta_2 = +\arccos(D)$ gives the **elbow-down** solution, while $\theta_2 = -\arccos(D)$ gives the **elbow-up** solution; both map via FK to the same target $(x, y)$ (e.g., for $(2.0, 1.0)$: $(-14.4381^\circ, 102.0247^\circ)$ vs. $(67.5683^\circ, -102.0247^\circ)$).
+- **Workspace limits ($L_1 = 2.0, L_2 = 1.5$):** reachable radius $r \in [0.5, 3.5]$. Targets `(2.0, 1.0)`, `(1.0, 2.0)`, and `(3.0, 0.0)` are reachable and pass FK verification; `(4.0, 0.0)` ($r > 3.5$) and `(0.0, 0.0)` ($r < 0.5$) return `None`.

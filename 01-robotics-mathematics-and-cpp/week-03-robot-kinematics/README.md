@@ -9,6 +9,7 @@ Robot anatomy (links, revolute and prismatic joints), degrees of freedom (DOF), 
 - Degrees of freedom (DOF) analysis across `2R`, `3R`, `3P` (Cartesian), and `6R` robots
 - Representing robot joint configurations in Python (`RobotArm`)
 - 2-link planar forward kinematics: $x = L_1 \cos\theta_1 + L_2 \cos(\theta_1 + \theta_2)$, $y = L_1 \sin\theta_1 + L_2 \sin(\theta_1 + \theta_2)$
+- 2-link planar inverse kinematics using the law of cosines, reachability checks ($|L_1 - L_2| \le r \le L_1 + L_2$), and elbow-down joint angle recovery
 
 ## Folder Structure
 
@@ -17,9 +18,11 @@ Robot anatomy (links, revolute and prismatic joints), degrees of freedom (DOF), 
 - `examples/`
   - `robot_dof.py` — `RobotArm` class modeling joint types, DOF count, and joint configuration arrays (`["Revolute", "Revolute", "Revolute"]` at `[30, 45, -20]`).
   - `planar_forward_kinematics.py` — Matrix-based 2-link planar forward kinematics (`T02 = T01 @ T12`) computing end-effector position `(2.1203, 2.4489)` and orientation `75.00°` for `L1=2.0, L2=1.5, θ1=30°, θ2=45°`.
+  - `planar_inverse_kinematics.py` — Analytical 2-link planar inverse kinematics (`inverse_kinematics_2link`) recovering elbow-down joint angles `(30°, 45°)` from `(2.1203, 2.4489)` with reachability bounds.
 - `assignments/`
   - `assignment_3_1_robot_anatomy.py` — Assignment 3.1 covering joint classification (Task A), DOF analysis (Task B), and 2-link forward kinematics comparisons across `(30°, 45°)`, `(45°, 45°)`, and `(30°, 90°)` (Task C).
   - `assignment_3_2_transformation_fk.py` — Assignment 3.2 covering `SE(2)` matrices `T01`, `T12`, `T02`, extracting `(X, Y, orientation)` from `T02`, validating against direct trigonometry with `np.allclose()`, and testing configurations `A`–`E`.
+  - `assignment_3_3_inverse_kinematics.py` — Assignment 3.3 covering analytical 2-link IK, `FK -> IK` loop verification, multi-target reachability tests (`A`–`E`), and elbow-up vs. elbow-down comparisons.
 
 ## Running the Examples
 
@@ -28,6 +31,8 @@ Requires Python and `numpy`:
 ```bash
 python3 examples/robot_dof.py
 python3 examples/planar_forward_kinematics.py
+python3 examples/planar_inverse_kinematics.py
 python3 assignments/assignment_3_1_robot_anatomy.py
 python3 assignments/assignment_3_2_transformation_fk.py
+python3 assignments/assignment_3_3_inverse_kinematics.py
 ```
