@@ -96,3 +96,29 @@ For $(x, y) = (2.1203, 2.4489)$ with $L_1 = 2.0, L_2 = 1.5$, this recovers $(\th
 
 - **Two IK branches:** $\theta_2 = +\arccos(D)$ gives the **elbow-down** solution, while $\theta_2 = -\arccos(D)$ gives the **elbow-up** solution; both map via FK to the same target $(x, y)$ (e.g., for $(2.0, 1.0)$: $(-14.4381^\circ, 102.0247^\circ)$ vs. $(67.5683^\circ, -102.0247^\circ)$).
 - **Workspace limits ($L_1 = 2.0, L_2 = 1.5$):** reachable radius $r \in [0.5, 3.5]$. Targets `(2.0, 1.0)`, `(1.0, 2.0)`, and `(3.0, 0.0)` are reachable and pass FK verification; `(4.0, 0.0)` ($r > 3.5$) and `(0.0, 0.0)` ($r < 0.5$) return `None`.
+
+## 6. Velocity Kinematics & Manipulator Jacobian (`examples/jacobian_2link.py`)
+
+Differentiating the 2-link forward kinematics gives the $2 \times 2$ Jacobian relating joint velocities $\dot{\theta} = [\dot{\theta}_1, \dot{\theta}_2]^T$ (rad/s) to end-effector linear velocity $\dot{x} = [\dot{x}, \dot{y}]^T$:
+
+$$
+J(\theta_1, \theta_2) = \begin{bmatrix}
+-L_1 \sin\theta_1 - L_2 \sin(\theta_1 + \theta_2) & -L_2 \sin(\theta_1 + \theta_2) \\
+L_1 \cos\theta_1 + L_2 \cos(\theta_1 + \theta_2) & L_2 \cos(\theta_1 + \theta_2)
+\end{bmatrix}, \qquad
+\dot{x} = J \, \dot{\theta}
+$$
+
+Its determinant is $\det(J) = L_1 L_2 \sin(\theta_2)$, so singularities occur when $\theta_2 = 0^\circ$ (fully extended) or $\theta_2 = \pm 180^\circ$ (fully folded). For $L_1=2.0, L_2=1.5, \theta_1=30^\circ, \theta_2=45^\circ$, $\det(J) \approx 2.1213 \neq 0$ (non-singular).
+
+### Numerical Validation & Singularity Table (`assignment_3_4_differential_kinematics.py`)
+
+- Perturbing each joint angle by $\epsilon = 10^{-5}\text{ rad}$ and computing $(p(\theta + \epsilon) - p(\theta))/\epsilon$ matches the analytical Jacobian via `np.allclose()`.
+- Singularity check for $L_1 = 2.0, L_2 = 1.5$:
+
+| $\theta_2$ | $\det(J)$ | Singular? | Physical Meaning |
+|---|---|---|---|
+| $0^\circ$ | `0.0000` | Yes | Arm fully extended; links collinear |
+| $45^\circ$ | `2.1213` | No | Full 2D end-effector velocity control |
+| $90^\circ$ | `3.0000` | No | Peak manipulability ($\det(J) = L_1 L_2$) |
+| $180^\circ$ | `0.0000` | Yes | Arm fully folded back; links collinear |
