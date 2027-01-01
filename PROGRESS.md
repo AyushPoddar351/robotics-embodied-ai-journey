@@ -25,7 +25,7 @@ Each week is complete once all five quality gates pass:
 | 1 | 2D Coordinate Transformations | [week-01](./01-robotics-mathematics-and-cpp/week-01-coordinate-transformations/) | Done | Done | Done | Reviewed | Complete |
 | 2 | 3D Coordinate Systems & Chains | [week-02](./01-robotics-mathematics-and-cpp/week-02-3d-coordinate-systems/) | Done | Done | Done | Reviewed | Complete |
 | 3 | Robotics Kinematics | [week-03](./01-robotics-mathematics-and-cpp/week-03-robot-kinematics/) | Done | Done | Done | Reviewed | Complete |
-| 4 | Calculus for Robotics | [week-04](./01-robotics-mathematics-and-cpp/week-04-calculus-for-robotics/) | Pending | Pending | Pending | Pending | Upcoming |
+| 4 | Calculus for Robotics | [week-04](./01-robotics-mathematics-and-cpp/week-04-calculus-for-robotics/) | In progress | 4.1 Done | Pending | Pushed | In progress |
 | 5 | Probability & Sensor Uncertainty | [week-05](./01-robotics-mathematics-and-cpp/week-05-probability-and-estimation/) | Pending | Pending | Pending | Pending | Upcoming |
 | 6 | C++ Fundamentals, Differential Drive & PID | [week-06](./01-robotics-mathematics-and-cpp/week-06-cpp-fundamentals/) | Pending | Pending | Pending | Pending | Upcoming |
 

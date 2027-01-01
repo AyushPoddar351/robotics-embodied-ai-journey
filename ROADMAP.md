@@ -29,7 +29,7 @@ This is the accelerated 28-week version of the original 36-week curriculum. It p
 | 1 | Vectors, coordinate systems, 2D rotations, homogeneous transformations | Coordinate transformation scripts | Done |
 | 2 | 3D frames, rotation matrices, Euler angles, transformation chains and inverses | 3D transformation chain assignment | Done |
 | 3 | Robotics kinematics, links and joints, forward kinematics, differential-drive geometry | Forward kinematics implementation | Done |
-| 4 | Calculus for robotics, derivatives, velocity, acceleration, numerical methods | Motion and velocity calculations | Upcoming |
+| 4 | Calculus for robotics, derivatives, velocity, acceleration, numerical methods | Motion and velocity calculations | In progress |
 | 5 | Probability, uncertainty, sensor noise, distributions and basic estimation | Noisy sensor data analysis | Upcoming |
 | 6 | C++ fundamentals, functions, classes, STL, CMake, differential-drive model, PID control | C++ differential-drive class and PID controller | Upcoming |
 

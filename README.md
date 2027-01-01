@@ -33,7 +33,7 @@ A structured pre-Master's learning journey focused on Robotics, Autonomous Syste
 
 | Phase | Weeks | Focus | Folder | Status |
 |---|---|---|---|---|
-| 1 | 1–6 | Robotics Mathematics & C++ | [01-robotics-mathematics-and-cpp](./01-robotics-mathematics-and-cpp/) | In progress (Weeks 1–3 complete) |
+| 1 | 1–6 | Robotics Mathematics & C++ | [01-robotics-mathematics-and-cpp](./01-robotics-mathematics-and-cpp/) | In progress (Weeks 1–3 complete, Week 4 active) |
 | 2 | 7–12 | ROS 2 & Simulation | [02-ros2-and-simulation](./02-ros2-and-simulation/) | Upcoming |
 | 3 | 13–18 | Computer Vision, SLAM & Navigation | [03-computer-vision-slam-navigation](./03-computer-vision-slam-navigation/) | Upcoming |
 | 4 | 19–24 | Embodied AI | [04-embodied-ai](./04-embodied-ai/) | Upcoming |
