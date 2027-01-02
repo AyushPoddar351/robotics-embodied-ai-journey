@@ -28,12 +28,12 @@ A structured pre-Master's learning journey focused on Robotics, Autonomous Syste
 ## Learning Progress
 
 - **Timeline:** 28-week accelerated curriculum (~6.5 months · 10–11 hrs/week · ~288 hours total)
-- **Current status:** Weeks 1–3 completed and GitHub-reviewed (**3 / 28 weeks**, 25 weeks remaining)
+- **Current status:** Weeks 1–4 completed and GitHub-reviewed (**4 / 28 weeks**, 24 weeks remaining)
 - **Curriculum & tracking:** [ROADMAP.md](./ROADMAP.md) · [PROGRESS.md](./PROGRESS.md)
 
 | Phase | Weeks | Focus | Folder | Status |
 |---|---|---|---|---|
-| 1 | 1–6 | Robotics Mathematics & C++ | [01-robotics-mathematics-and-cpp](./01-robotics-mathematics-and-cpp/) | In progress (Weeks 1–3 complete, Week 4 active) |
+| 1 | 1–6 | Robotics Mathematics & C++ | [01-robotics-mathematics-and-cpp](./01-robotics-mathematics-and-cpp/) | In progress (Weeks 1–4 complete) |
 | 2 | 7–12 | ROS 2 & Simulation | [02-ros2-and-simulation](./02-ros2-and-simulation/) | Upcoming |
 | 3 | 13–18 | Computer Vision, SLAM & Navigation | [03-computer-vision-slam-navigation](./03-computer-vision-slam-navigation/) | Upcoming |
 | 4 | 19–24 | Embodied AI | [04-embodied-ai](./04-embodied-ai/) | Upcoming |
