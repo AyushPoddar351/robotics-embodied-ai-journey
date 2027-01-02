@@ -10,6 +10,7 @@ Derivatives, velocity and acceleration from motion data, and numerical different
 - Plotting position, velocity, and acceleration trajectories over time with NumPy and Matplotlib
 - Symbolic differentiation rules (polynomial, trigonometric, chain rule, and joint motion) using SymPy
 - Multivariable partial derivatives, gradients, and mixed partial symmetry ($\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}$) using SymPy and NumPy
+- Comparing forward, backward, and central finite-difference schemes ($O(h)$ vs. $O(h^2)$)
 
 ## Folder Structure
 
@@ -20,11 +21,13 @@ Derivatives, velocity and acceleration from motion data, and numerical different
   - `position_velocity_acceleration.py` — Computes and plots position $x(t) = 2t^2 + 3t + 1$, velocity $v(t) = 4t + 3$, and constant acceleration $a(t) = 4.0\text{ m/s}^2$ over $t \in [0, 4]\text{ s}$.
   - `differentiation_rules.py` — Demonstrates symbolic differentiation in SymPy across polynomial, trigonometric, chain-rule, and sinusoidal robot joint motion examples.
   - `partial_derivatives.py` — Computes first-order, second-order, and mixed partial derivatives of $f(x, y) = x^2 + 3xy + 2y^2$, evaluates $\nabla f(2, 1) = [7, 10]^T$, and asserts mixed partial equality.
+  - `numerical_differentiation_methods.py` — Compares forward, backward, and central difference approximations on $f(x) = x^2$ at $x = 2.0, h = 0.1$.
 - `assignments/`
   - `assignment_4_1_derivatives.py` — Assignment 4.1 covering finite-difference derivatives on $x^2$, $3x^2+2x+5$, and $x^3$, a step-size experiment ($h \in \{0.1, 0.01, 0.001, 0.0001\}$), and robot velocity from $x(t) = 2t^2 + 3t + 1$ at $t = 2\text{ s}$.
   - `assignment_4_2_position_velocity_acceleration.py` — Assignment 4.2 covering analytical differentiation ($3t^2+4t+2$), constant-acceleration kinematics, direction-reversal analysis ($t^2-6t+5$), 2D velocity/acceleration vectors, and labeled motion plots (`task_a_motion_plots.png`).
   - `assignment_4_3_differentiation_rules.py` — Assignment 4.3 covering symbolic polynomial, trigonometric, chain-rule, and robot joint differentiation in SymPy, plus a numerical forward-difference error comparison ($h = 0.0001$).
   - `assignment_4_4_partial_derivatives.py` — Assignment 4.4 covering first-order partials, gradient magnitude, second-order mixed partials, deriving the Week 3 2-link Jacobian symbolically, and numerical gradient verification ($h = 0.0001$).
+  - `assignment_4_5_numerical_differentiation.py` — Assignment 4.5 comparing forward, backward, and central differences across step sizes, computing discrete velocity/acceleration from position data, and testing noise amplification with a fixed seed.
 
 ## Running the Examples
 
@@ -33,8 +36,10 @@ python3 examples/numerical_derivative.py
 python3 examples/position_velocity_acceleration.py
 python3 examples/differentiation_rules.py
 python3 examples/partial_derivatives.py
+python3 examples/numerical_differentiation_methods.py
 python3 assignments/assignment_4_1_derivatives.py
 python3 assignments/assignment_4_2_position_velocity_acceleration.py
 python3 assignments/assignment_4_3_differentiation_rules.py
 python3 assignments/assignment_4_4_partial_derivatives.py
+python3 assignments/assignment_4_5_numerical_differentiation.py
 ```

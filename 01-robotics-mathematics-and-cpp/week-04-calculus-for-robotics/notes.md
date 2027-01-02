@@ -59,3 +59,14 @@ For a multivariable function $f(x, y) = x^2 + 3xy + 2y^2$:
 - **Gradient vector:** $\nabla f(x, y) = \begin{bmatrix} \frac{\partial f}{\partial x} \\ \frac{\partial f}{\partial y} \end{bmatrix} = \begin{bmatrix} 2x + 3y \\ 3x + 4y \end{bmatrix}$, which evaluates to $[7, 10]^T$ at $(2, 1)$.
 - **Clairaut's theorem (mixed partials):** for smooth functions, $\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x} = 3$.
 - **Jacobian as partial derivatives (`assignments/assignment_4_4_partial_derivatives.py`):** Differentiating $x(\theta_1, \theta_2)$ and $y(\theta_1, \theta_2)$ with respect to $\theta_1, \theta_2$ produces the exact 2×2 manipulator Jacobian from Week 3.
+
+## 6. Finite-Difference Schemes (`examples/numerical_differentiation_methods.py`)
+
+Comparing the three standard numerical derivative formulas at step size $h$:
+- **Forward difference ($O(h)$):** $\frac{f(x+h) - f(x)}{h}$
+- **Backward difference ($O(h)$):** $\frac{f(x) - f(x-h)}{h}$
+- **Central difference ($O(h^2)$):** $\frac{f(x+h) - f(x-h)}{2h}$
+
+At $x = 2.0, h = 0.1$ on $f(x) = x^2$ (exact $f'(2) = 4.0$): Forward gives `4.1` (`err = 0.1`), Backward gives `3.9` (`err = 0.1`), and Central gives `4.0` (`err ≈ 0.0`).
+
+- **Error scaling & noise (`assignments/assignment_4_5_numerical_differentiation.py`):** Central difference scales at $O(h^2)$ while one-sided differences scale at $O(h)$. On discrete sensor streams, differentiating once amplifies position noise by $\sim 1/\Delta t$ (velocity) and differentiating twice amplifies it by $\sim 1/\Delta t^2$ (acceleration).
