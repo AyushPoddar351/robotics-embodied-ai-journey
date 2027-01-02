@@ -52,3 +52,10 @@ SymPy (`sp.diff`) computes exact symbolic derivatives without finite-difference 
 
 - **Chain rule decomposition:** For $h(x) = g(u(x)) = (2x^2 + 3x + 1)^3$, with $g(u) = u^3$ and $u(x) = 2x^2 + 3x + 1$, $h'(x) = 3(2x^2 + 3x + 1)^2(4x + 3)$.
 - **Exact vs. finite-difference comparison:** Evaluating `sp.diff` via `sp.lambdify` gives exact reference derivatives to measure forward-difference truncation error ($h = 0.0001$) on $4x^5 - 3x^3 + 6x^2 - 8x + 12$ at $x = 1, 2, 3$.
+
+## 5. Partial Derivatives & Gradients (`examples/partial_derivatives.py`)
+
+For a multivariable function $f(x, y) = x^2 + 3xy + 2y^2$:
+- **Gradient vector:** $\nabla f(x, y) = \begin{bmatrix} \frac{\partial f}{\partial x} \\ \frac{\partial f}{\partial y} \end{bmatrix} = \begin{bmatrix} 2x + 3y \\ 3x + 4y \end{bmatrix}$, which evaluates to $[7, 10]^T$ at $(2, 1)$.
+- **Clairaut's theorem (mixed partials):** for smooth functions, $\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x} = 3$.
+- **Jacobian as partial derivatives (`assignments/assignment_4_4_partial_derivatives.py`):** Differentiating $x(\theta_1, \theta_2)$ and $y(\theta_1, \theta_2)$ with respect to $\theta_1, \theta_2$ produces the exact 2×2 manipulator Jacobian from Week 3.
