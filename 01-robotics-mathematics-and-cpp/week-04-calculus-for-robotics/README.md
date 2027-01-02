@@ -8,6 +8,7 @@ Derivatives, velocity and acceleration from motion data, and numerical different
 - Comparing numerical approximations against exact analytical derivatives
 - Step-size convergence ($O(h)$ error scaling) and computing robot velocity from position $x(t)$
 - Plotting position, velocity, and acceleration trajectories over time with NumPy and Matplotlib
+- Symbolic differentiation rules (polynomial, trigonometric, chain rule, and joint motion) using SymPy
 
 ## Folder Structure
 
@@ -16,15 +17,19 @@ Derivatives, velocity and acceleration from motion data, and numerical different
 - `examples/`
   - `numerical_derivative.py` — Approximates the derivative of $f(x) = x^2$ at $x = 3$ using forward finite differences ($h = 0.0001$) and compares it against the analytical derivative $2x$.
   - `position_velocity_acceleration.py` — Computes and plots position $x(t) = 2t^2 + 3t + 1$, velocity $v(t) = 4t + 3$, and constant acceleration $a(t) = 4.0\text{ m/s}^2$ over $t \in [0, 4]\text{ s}$.
+  - `differentiation_rules.py` — Demonstrates symbolic differentiation in SymPy across polynomial, trigonometric, chain-rule, and sinusoidal robot joint motion examples.
 - `assignments/`
   - `assignment_4_1_derivatives.py` — Assignment 4.1 covering finite-difference derivatives on $x^2$, $3x^2+2x+5$, and $x^3$, a step-size experiment ($h \in \{0.1, 0.01, 0.001, 0.0001\}$), and robot velocity from $x(t) = 2t^2 + 3t + 1$ at $t = 2\text{ s}$.
   - `assignment_4_2_position_velocity_acceleration.py` — Assignment 4.2 covering analytical differentiation ($3t^2+4t+2$), constant-acceleration kinematics, direction-reversal analysis ($t^2-6t+5$), 2D velocity/acceleration vectors, and labeled motion plots (`task_a_motion_plots.png`).
+  - `assignment_4_3_differentiation_rules.py` — Assignment 4.3 covering symbolic polynomial, trigonometric, chain-rule, and robot joint differentiation in SymPy, plus a numerical forward-difference error comparison ($h = 0.0001$).
 
 ## Running the Examples
 
 ```bash
 python3 examples/numerical_derivative.py
 python3 examples/position_velocity_acceleration.py
+python3 examples/differentiation_rules.py
 python3 assignments/assignment_4_1_derivatives.py
 python3 assignments/assignment_4_2_position_velocity_acceleration.py
+python3 assignments/assignment_4_3_differentiation_rules.py
 ```

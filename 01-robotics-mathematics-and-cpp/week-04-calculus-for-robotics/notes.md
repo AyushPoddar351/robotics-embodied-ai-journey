@@ -36,3 +36,19 @@ At $t = 2\text{ s}$: $x = 15.00\text{ m}$, $v = 11.00\text{ m/s}$, and $a = 4.00
 - **Constant acceleration:** $x(t) = x_0 + v_0 t + \frac{1}{2}a t^2$, $v(t) = v_0 + a t$.
 - **Direction reversal:** $v(t) = 0$ marks a momentary stop (for $x(t) = t^2 - 6t + 5$, $v(3) = 0$: moving negatively for $t < 3\text{ s}$ and positively for $t > 3\text{ s}$).
 - **2D motion:** differentiate each coordinate independently: $\mathbf{v}(t) = [\dot{x}(t), \dot{y}(t)]^T$, $\mathbf{a}(t) = [\ddot{x}(t), \ddot{y}(t)]^T$.
+
+## 4. Symbolic Differentiation Rules with SymPy (`examples/differentiation_rules.py`)
+
+SymPy (`sp.diff`) computes exact symbolic derivatives without finite-difference truncation error:
+
+| Function | Derivative | Rule |
+|---|---|---|
+| $3x^4 + 5x^2 - 7x + 10$ | $12x^3 + 10x - 7$ | Power & sum rules |
+| $3\sin x + 2\cos x$ | $3\cos x - 2\sin x$ | Trigonometric derivatives |
+| $(3x + 2)^4$ | $12(3x + 2)^3$ | Chain rule |
+| $\theta(t) = 2\sin(3t)$ | $\omega(t) = 6\cos(3t)$, $\alpha(t) = -18\sin(3t)$ | Chain rule for joint motion |
+
+### Symbolic vs. Numerical Differentiation (`assignments/assignment_4_3_differentiation_rules.py`)
+
+- **Chain rule decomposition:** For $h(x) = g(u(x)) = (2x^2 + 3x + 1)^3$, with $g(u) = u^3$ and $u(x) = 2x^2 + 3x + 1$, $h'(x) = 3(2x^2 + 3x + 1)^2(4x + 3)$.
+- **Exact vs. finite-difference comparison:** Evaluating `sp.diff` via `sp.lambdify` gives exact reference derivatives to measure forward-difference truncation error ($h = 0.0001$) on $4x^5 - 3x^3 + 6x^2 - 8x + 12$ at $x = 1, 2, 3$.
