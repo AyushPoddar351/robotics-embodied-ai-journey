@@ -70,3 +70,12 @@ Comparing the three standard numerical derivative formulas at step size $h$:
 At $x = 2.0, h = 0.1$ on $f(x) = x^2$ (exact $f'(2) = 4.0$): Forward gives `4.1` (`err = 0.1`), Backward gives `3.9` (`err = 0.1`), and Central gives `4.0` (`err ≈ 0.0`).
 
 - **Error scaling & noise (`assignments/assignment_4_5_numerical_differentiation.py`):** Central difference scales at $O(h^2)$ while one-sided differences scale at $O(h)$. On discrete sensor streams, differentiating once amplifies position noise by $\sim 1/\Delta t$ (velocity) and differentiating twice amplifies it by $\sim 1/\Delta t^2$ (acceleration).
+
+## 7. Numerical Integration & Odometry (`examples/numerical_integration.py`)
+
+Integration accumulates motion over discrete samples separated by $\Delta t$:
+- **Left Riemann sum:** $\sum_{i=0}^{n-2} v_i \, \Delta t$
+- **Trapezoidal rule (second-order accurate):** $\sum_{i=0}^{n-2} \frac{v_i + v_{i+1}}{2} \, \Delta t$
+- **Acceleration → velocity:** $v_{k+1} = v_k + a_k \, \Delta t$
+- **Differential-drive pose integration:** $x_{k+1} = x_k + v\cos\theta_k\,\Delta t$, $y_{k+1} = y_k + v\sin\theta_k\,\Delta t$, $\theta_{k+1} = \theta_k + \omega\,\Delta t$.
+- **Why trapezoidal beats left Riemann (`assignments/assignment_4_6_numerical_integration.py`):** On an increasing ramp like `[2, 3, 4, 5, 6]` at `dt = 0.1 s`, left Riemann underestimates displacement (`1.4 m`), whereas trapezoidal averages interval endpoints and recovers the exact linear-ramp displacement (`1.6 m`).
